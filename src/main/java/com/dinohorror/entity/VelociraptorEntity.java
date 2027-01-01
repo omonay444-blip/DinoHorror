@@ -1,6 +1,11 @@
 package com.dinohorror.entity;
 
+import com.dinohorror.DinoHorrorSounds;
 import net.minecraft.entity.EntityType;
+import net.minecraft.util.SoundEvent;
+import net.minecraft.util.DamageSource;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.block.BlockState;
 import net.minecraft.entity.ai.attributes.AttributeModifierMap;
 import net.minecraft.entity.ai.attributes.Attributes;
 import net.minecraft.entity.ai.goal.*;
@@ -19,6 +24,26 @@ public class VelociraptorEntity extends MonsterEntity {
             .createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.34D)
             .createMutableAttribute(Attributes.ATTACK_DAMAGE, 5.0D)
             .createMutableAttribute(Attributes.FOLLOW_RANGE, 32.0D);
+    }
+
+    @Override
+    protected SoundEvent getAmbientSound() {
+        return DinoHorrorSounds.RAPTOR_HISS.get();
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource source) {
+        return DinoHorrorSounds.RAPTOR_HISS.get();
+    }
+
+    @Override
+    protected SoundEvent getDeathSound() {
+        return DinoHorrorSounds.RAPTOR_GROWL.get();
+    }
+
+    @Override
+    protected void playStepSound(BlockPos pos, BlockState state) {
+        this.playSound(DinoHorrorSounds.RAPTOR_STEP.get(), 0.22F, 0.82F + this.rand.nextFloat() * 0.18F);
     }
 
     @Override
