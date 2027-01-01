@@ -20,7 +20,7 @@ public class ClientEvents {
         RenderingRegistry.registerEntityRenderingHandler(DinoHorror.VELOCIRAPTOR.get(),
             manager -> new EntityRenderer<VelociraptorEntity>(manager) {
                 @Override
-                public ResourceLocation getTextureLocation(VelociraptorEntity entity) {
+                public ResourceLocation getEntityTexture(VelociraptorEntity entity) {
                     return TEXTURE;
                 }
             });
