@@ -9,6 +9,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Download and convert animated CC0 velociraptor
+        run: |
+          python -m pip install --disable-pip-version-check numpy pillow trimesh
+          curl --fail --location --retry 3 "https://mint.gg/api/moving-packs/free/cartoon-velociraptor" --output /tmp/velociraptor.glb
+          python -c "import struct; d=open('/tmp/velociraptor.glb','rb').read(12); assert d[:4] == b'glTF', 'Download was not a GLB file'"
+          python tools/convert_raptor_glb.py /tmp/velociraptor.glb
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
