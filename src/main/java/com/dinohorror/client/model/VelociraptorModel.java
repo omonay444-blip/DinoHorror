@@ -104,8 +104,4 @@ public class VelociraptorModel extends EntityModel<VelociraptorEntity> {
         }
     }
 
-    @Override
-    public void render(net.minecraft.client.renderer.entity.model.EntityModel<?> model, float limbSwing, float limbSwingAmount,
-                       float ageInTicks, float netHeadYaw, float headPitch, net.minecraft.client.renderer.matrix.MatrixStack matrixStack,
-                       net.minecraft.client.renderer.IRenderTypeBuffer buffer, int packedLight) { }
 }
