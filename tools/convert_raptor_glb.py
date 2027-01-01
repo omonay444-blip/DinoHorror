@@ -22,7 +22,25 @@ if len(textured) != 1:
 combined = textured[0]
 material = combined.visual.material
 texture = material.baseColorTexture
-texture.convert("RGBA").save(out_dir + "/textures/entity/velociraptor.png")
+# Preserve the source's fine skin detail, but shift the pale gray-brown scan
+# toward a natural muted olive/brown predator palette. Keep near-white belly,
+# teeth and claw regions pale instead of tinting them green.
+from PIL import ImageEnhance
+skin = texture.convert("RGB")
+pixels = np.asarray(skin, dtype=np.float32)
+luma = pixels[:,:,0] * 0.299 + pixels[:,:,1] * 0.587 + pixels[:,:,2] * 0.114
+shade = np.clip((luma - 18.0) / 220.0, 0.0, 1.0)
+tint = np.stack([
+    luma * 1.10 + 13.0,
+    luma * 1.00 + 12.0,
+    luma * 0.78 + 7.0
+], axis=-1)
+# Retain a little of the original material hue and all its high-frequency detail.
+pixels = np.clip(tint * 0.72 + pixels * 0.28, 0, 255)
+pale = np.clip((luma - 185.0) / 55.0, 0.0, 1.0)[:,:,None]
+pixels = pixels * (1.0 - pale * 0.82) + np.asarray(skin, dtype=np.float32) * (pale * 0.82)
+texture = Image.fromarray(pixels.astype(np.uint8), "RGB")
+texture.save(out_dir + "/textures/entity/velociraptor.png")
 
 v = np.asarray(combined.vertices, dtype=np.float64)
 uv = np.asarray(combined.visual.uv, dtype=np.float64)
