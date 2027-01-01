@@ -2,6 +2,7 @@ package com.dinohorror.entity;
 
 import com.dinohorror.DinoHorrorSounds;
 import net.minecraft.entity.EntityType;
+import net.minecraft.entity.Entity;
 import net.minecraft.util.SoundEvent;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.math.BlockPos;
@@ -44,6 +45,15 @@ public class VelociraptorEntity extends MonsterEntity {
     @Override
     protected void playStepSound(BlockPos pos, BlockState state) {
         this.playSound(DinoHorrorSounds.RAPTOR_STEP.get(), 0.22F, 0.82F + this.rand.nextFloat() * 0.18F);
+    }
+
+    @Override
+    public boolean attackEntityAsMob(Entity target) {
+        boolean hit = super.attackEntityAsMob(target);
+        if (hit) {
+            this.playSound(DinoHorrorSounds.RAPTOR_GROWL.get(), 0.95F, 0.9F + this.rand.nextFloat() * 0.2F);
+        }
+        return hit;
     }
 
     @Override
