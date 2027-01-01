@@ -4,6 +4,8 @@ import com.dinohorror.entity.VelociraptorEntity;
 import com.mojang.blaze3d.matrix.MatrixStack;
 import com.mojang.blaze3d.vertex.IVertexBuilder;
 import net.minecraft.client.renderer.entity.model.EntityModel;
+import net.minecraft.util.math.vector.Vector3f;
+import net.minecraft.util.math.MathHelper;
 import java.io.BufferedReader;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -14,6 +16,10 @@ import java.util.List;
 public class VelociraptorModel extends EntityModel<VelociraptorEntity> {
     private static final String OBJ = "/assets/dinohorror/models/entity/velociraptor.obj";
     private final List<float[]> vertices = new ArrayList<>();
+    private float gait;
+    private float swing;
+    private float age;
+    private float aggression;
 
     public VelociraptorModel() {
         loadMesh();
@@ -64,6 +70,11 @@ public class VelociraptorModel extends EntityModel<VelociraptorEntity> {
     public void render(MatrixStack stack, IVertexBuilder buffer, int light, int overlay,
                        float red, float green, float blue, float alpha) {
         stack.push();
+        float bob = Math.abs(MathHelper.sin(swing * 0.8F)) * gait * 0.055F
+            + MathHelper.sin(age * 0.09F) * (1.0F - gait) * 0.018F;
+        stack.translate(0.0D, bob, 0.0D);
+        stack.rotate(Vector3f.XP.rotation(-0.025F - gait * 0.10F - aggression * 0.10F));
+        stack.rotate(Vector3f.YP.rotation(MathHelper.sin(age * 0.055F) * 0.025F));
         stack.scale(0.055F, 0.055F, 0.055F);
         stack.translate(0.0D, -13.0D, 0.0D);
         net.minecraft.util.math.vector.Matrix4f matrix = stack.getLast().getMatrix();
@@ -78,5 +89,10 @@ public class VelociraptorModel extends EntityModel<VelociraptorEntity> {
 
     @Override
     public void setRotationAngles(VelociraptorEntity entity, float limbSwing, float limbSwingAmount,
-                                  float ageInTicks, float netHeadYaw, float headPitch) { }
+                                  float ageInTicks, float netHeadYaw, float headPitch) {
+        this.gait = Math.min(1.0F, limbSwingAmount);
+        this.swing = limbSwing;
+        this.age = ageInTicks;
+        this.aggression = entity.isAggressive() ? 1.0F : 0.0F;
+    }
 }
