@@ -24,13 +24,21 @@ growl = (np.sin(phase) + .38*np.sin(2*phase+0.4) + .18*np.sin(3*phase)) * env
 growl += .11*rng.normal(0,1,len(t))*env
 save("raptor_growl", growl*.65)
 
-# Breath-like hiss: filtered white noise, two swells.
-n = int(rate*1.1); t = np.arange(n)/rate
+# Sharp, audible predator hiss: high-pass broadband breath with a rasping
+# upper-mid layer and two deliberate exhalation pulses. A moving-average
+# low-pass is subtracted (not used alone), otherwise the result is a dull rumble.
+n = int(rate*1.35); t = np.arange(n)/rate
 noise = rng.normal(0,1,n)
-kernel = np.ones(24)/24
-filtered = np.convolve(noise,kernel,mode="same")
-env = (np.sin(np.pi*np.clip(t/1.1,0,1))**1.5) * (.55 + .45*np.sin(2*np.pi*2*t)**2)
-save("raptor_hiss", filtered*env*4.5)
+kernel = np.ones(36)/36
+low = np.convolve(noise,kernel,mode="same")
+high = noise - low
+rasp = np.sin(2*np.pi*(1850 + 420*np.sin(2*np.pi*3.1*t))*t)
+pulse = np.maximum(0, np.sin(2*np.pi*1.15*t + .25))**1.8
+attack = np.clip(t/.055,0,1)
+release = np.clip((1.35-t)/.22,0,1)
+env = attack*release*(.38 + .62*pulse)
+hiss = (high*.82 + rasp*.11 + rng.normal(0,.12,n))*env
+save("raptor_hiss", hiss*1.65)
 
 # Heavy clawed footfall: short low thump + gritty transient.
 n = int(rate*.28); t = np.arange(n)/rate
