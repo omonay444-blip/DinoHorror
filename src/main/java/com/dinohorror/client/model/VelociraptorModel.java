@@ -80,12 +80,26 @@ public class VelociraptorModel extends EntityModel<VelociraptorEntity> {
         net.minecraft.util.math.vector.Matrix4f matrix = stack.getLast().getMatrix();
         net.minecraft.util.math.vector.Matrix3f normalMatrix = stack.getLast().getNormal();
         for (float[] v : vertices) {
-            buffer.pos(matrix, v[0], v[1], v[2]).color(red, green, blue, alpha)
+            float x = v[0], y = v[1], z = v[2];
+            // Procedural secondary motion for the imported static mesh:
+            // alternating leg stride and a flexible tail sway.
+            float legWeight = MathHelper.clamp((9.0F - y) / 7.0F, 0.0F, 1.0F)
+                * (Math.abs(z) < 6.0F ? 1.0F : 0.0F)
+                * (Math.abs(x) > 0.35F ? 1.0F : 0.0F);
+            float legPhase = swing * 0.8F + (x > 0.0F ? (float)Math.PI : 0.0F);
+            z += MathHelper.sin(legPhase) * 1.15F * legWeight * gait;
+            float tailWeight = MathHelper.clamp((Math.abs(z) - 5.0F) / 9.0F, 0.0F, 1.0F);
+            x += MathHelper.sin(age * 0.16F + z * 0.22F) * tailWeight * tailWeight * 1.35F;
+            float attackNod = aggression * MathHelper.sin(ageInAttackPhase()) * 0.08F;
+            y += attackNod * MathHelper.clamp((y - 11.0F) / 7.0F, 0.0F, 1.0F);
+            buffer.pos(matrix, x, y, z).color(red, green, blue, alpha)
                 .tex(v[3], 1.0F - v[4]).overlay(overlay).lightmap(light)
                 .normal(normalMatrix, v[5], v[6], v[7]).endVertex();
         }
         stack.pop();
     }
+
+    private float ageInAttackPhase() { return age * 0.45F; }
 
     @Override
     public void setRotationAngles(VelociraptorEntity entity, float limbSwing, float limbSwingAmount,
