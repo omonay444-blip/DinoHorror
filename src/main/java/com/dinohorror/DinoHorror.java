@@ -43,7 +43,7 @@ public class DinoHorror {
     public static class Items {
         @SubscribeEvent
         public static void registerItems(RegistryEvent.Register<Item> event) {
-            event.getRegistry().register(new SpawnEggItem(VELOCIRAPTOR, 0x536047, 0xB8A77A,
+            event.getRegistry().register(new SpawnEggItem(VELOCIRAPTOR.get(), 0x536047, 0xB8A77A,
                 new Item.Properties().group(ItemGroup.MISC)).setRegistryName(MODID, "velociraptor_spawn_egg"));
         }
     }
