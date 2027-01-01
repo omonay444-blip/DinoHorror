@@ -76,7 +76,7 @@ public class VelociraptorModel extends EntityModel<VelociraptorEntity> {
         stack.rotate(Vector3f.XP.rotation(-0.018F - gait * 0.035F - aggression * 0.035F));
         stack.rotate(Vector3f.YP.rotation(MathHelper.sin(age * 0.055F) * 0.012F));
         stack.scale(0.055F, 0.055F, 0.055F);
-        stack.translate(0.0D, -13.0D, 0.0D);
+        // The converted mesh already has its feet at Y=0; do not apply a second origin offset.
         net.minecraft.util.math.vector.Matrix4f matrix = stack.getLast().getMatrix();
         net.minecraft.util.math.vector.Matrix3f normalMatrix = stack.getLast().getNormal();
         for (float[] v : vertices) {
