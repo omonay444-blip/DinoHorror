@@ -38,6 +38,7 @@ public class DinoHorror {
         FMLJavaModLoadingContext.get().getModEventBus().addListener(this::setup);
         FMLJavaModLoadingContext.get().getModEventBus().addListener(this::attributes);
         ENTITIES.register(FMLJavaModLoadingContext.get().getModEventBus());
+        DinoHorrorSounds.SOUNDS.register(FMLJavaModLoadingContext.get().getModEventBus());
         ITEMS.register(FMLJavaModLoadingContext.get().getModEventBus());
     }
 
