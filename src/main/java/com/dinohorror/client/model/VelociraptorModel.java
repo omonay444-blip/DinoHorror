@@ -2,6 +2,8 @@ package com.dinohorror.client.model;
 
 import com.dinohorror.entity.VelociraptorEntity;
 import net.minecraft.client.renderer.entity.model.EntityModel;
+import net.minecraft.client.renderer.IVertexBuilder;
+import net.minecraft.client.renderer.matrix.MatrixStack;
 import net.minecraft.client.renderer.model.ModelRenderer;
 import net.minecraft.util.math.MathHelper;
 
@@ -76,6 +78,12 @@ public class VelociraptorModel extends EntityModel<VelociraptorEntity> {
         rightLeg.setRotationPoint(-3.0F, 2.0F, 4.0F);
         rightLeg.addBox(-1.5F, 0.0F, -2.0F, 3, 8, 4);
         body.addChild(rightLeg);
+    }
+
+    @Override
+    public void render(MatrixStack matrixStack, IVertexBuilder buffer, int packedLight, int packedOverlay,
+                       float red, float green, float blue, float alpha) {
+        body.render(matrixStack, buffer, packedLight, packedOverlay, red, green, blue, alpha);
     }
 
     @Override
