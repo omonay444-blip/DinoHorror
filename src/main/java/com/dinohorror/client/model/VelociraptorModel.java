@@ -80,8 +80,8 @@ public class VelociraptorModel extends EntityModel<VelociraptorEntity> {
         net.minecraft.util.math.vector.Matrix4f matrix = stack.getLast().getMatrix();
         net.minecraft.util.math.vector.Matrix3f normalMatrix = stack.getLast().getNormal();
         for (float[] v : vertices) {
-            buffer.pos(matrix, v[0], v[1], v[2]).tex(v[3], 1.0F - v[4])
-                .color(red, green, blue, alpha).lightmap(light)
+            buffer.pos(matrix, v[0], v[1], v[2]).color(red, green, blue, alpha)
+                .tex(v[3], 1.0F - v[4]).overlay(overlay).lightmap(light)
                 .normal(normalMatrix, v[5], v[6], v[7]).endVertex();
         }
         stack.pop();
