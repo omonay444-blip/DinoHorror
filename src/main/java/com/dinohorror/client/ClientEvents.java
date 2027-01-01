@@ -1,8 +1,9 @@
 package com.dinohorror.client;
 
 import com.dinohorror.DinoHorror;
+import com.dinohorror.client.model.VelociraptorModel;
 import com.dinohorror.entity.VelociraptorEntity;
-import net.minecraft.client.renderer.entity.EntityRenderer;
+import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererManager;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
@@ -18,11 +19,17 @@ public class ClientEvents {
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
         RenderingRegistry.registerEntityRenderingHandler(DinoHorror.VELOCIRAPTOR.get(),
-            manager -> new EntityRenderer<VelociraptorEntity>(manager) {
-                @Override
-                public ResourceLocation getEntityTexture(VelociraptorEntity entity) {
-                    return TEXTURE;
-                }
-            });
+            manager -> new RaptorRenderer(manager));
+    }
+
+    private static class RaptorRenderer extends MobRenderer<VelociraptorEntity, VelociraptorModel> {
+        RaptorRenderer(EntityRendererManager manager) {
+            super(manager, new VelociraptorModel(), 0.55F);
+        }
+
+        @Override
+        public ResourceLocation getEntityTexture(VelociraptorEntity entity) {
+            return TEXTURE;
+        }
     }
 }
