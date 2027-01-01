@@ -12,14 +12,16 @@ scene = trimesh.load(src, force="scene")
 meshes = [g for g in scene.geometry.values() if isinstance(g, trimesh.Trimesh)]
 if not meshes:
     raise RuntimeError("GLB contains no triangle mesh")
-# Merge all mesh parts while preserving each part's UVs and material texture.
-combined = trimesh.util.concatenate(meshes)
-if combined.visual.kind != "texture" or combined.visual.uv is None:
-    raise RuntimeError("Imported GLB has no UV-mapped color texture")
+# Keep the textured source mesh intact. Concatenating meshes can silently
+# replace the GLB material/UV data with a default visual, producing a wrong skin.
+textured = [g for g in meshes
+            if getattr(g.visual, "uv", None) is not None
+            and getattr(getattr(g.visual, "material", None), "baseColorTexture", None) is not None]
+if len(textured) != 1:
+    raise RuntimeError("Expected exactly one UV-mapped textured raptor mesh; found %d" % len(textured))
+combined = textured[0]
 material = combined.visual.material
-texture = getattr(material, "baseColorTexture", None)
-if texture is None:
-    raise RuntimeError("Imported GLB has no base-color texture")
+texture = material.baseColorTexture
 texture.convert("RGBA").save(out_dir + "/textures/entity/velociraptor.png")
 
 v = np.asarray(combined.vertices, dtype=np.float64)
