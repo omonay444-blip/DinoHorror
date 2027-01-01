@@ -27,14 +27,15 @@ public class VelociraptorEntity extends MonsterEntity {
             .createMutableAttribute(Attributes.FOLLOW_RANGE, 32.0D);
     }
 
+    // Velociraptors do not hiss: stay quiet while roaming.
     @Override
     protected SoundEvent getAmbientSound() {
-        return DinoHorrorSounds.RAPTOR_HISS.get();
+        return null;
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return DinoHorrorSounds.RAPTOR_HISS.get();
+        return DinoHorrorSounds.RAPTOR_GROWL.get();
     }
 
     @Override
