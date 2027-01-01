@@ -1,0 +1,5 @@
+{
+  "raptor_growl": { "sounds": [{ "name": "dinohorror:raptor_growl", "stream": false }] },
+  "raptor_hiss": { "sounds": [{ "name": "dinohorror:raptor_hiss", "stream": false }] },
+  "raptor_step": { "sounds": [{ "name": "dinohorror:raptor_step", "stream": false }] }
+}
