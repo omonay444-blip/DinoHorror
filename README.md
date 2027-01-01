@@ -11,3 +11,6 @@ Install Minecraft 1.16.5 with Forge 36.2.42, copy the built jar into `.minecraft
 /summon dinohorror:velociraptor
 ```
 The current prototype uses the vanilla zombie renderer as a temporary visual placeholder. Custom dinosaur model, textures, sounds and advanced horror AI are not yet implemented.
+
+
+Build validation is performed with GitHub Actions for Forge 1.16.5.
