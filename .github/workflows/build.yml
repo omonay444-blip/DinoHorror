@@ -15,9 +15,11 @@ jobs:
       - name: Download and convert animated CC0 velociraptor
         run: |
           python -m pip install --disable-pip-version-check numpy pillow trimesh
+          sudo apt-get update -y && sudo apt-get install -y ffmpeg
           curl --fail --location --retry 3 "https://mint.gg/api/moving-packs/free/cartoon-velociraptor" --output /tmp/velociraptor.glb
           python -c "import struct; d=open('/tmp/velociraptor.glb','rb').read(12); assert d[:4] == b'glTF', 'Download was not a GLB file'"
           python tools/convert_raptor_glb.py /tmp/velociraptor.glb
+          python tools/generate_raptor_sounds.py
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
