@@ -23,8 +23,8 @@ public class DinoHorror {
     public static final String MODID = "dinohorror";
     public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITIES, MODID);
     public static final RegistryObject<EntityType<VelociraptorEntity>> VELOCIRAPTOR =
-        ENTITIES.register("velociraptor", () -> EntityType.Builder.of(VelociraptorEntity::new, EntityClassification.MONSTER)
-            .sized(0.85F, 1.35F).build(new ResourceLocation(MODID, "velociraptor").toString()));
+        ENTITIES.register("velociraptor", () -> EntityType.Builder.<VelociraptorEntity>create(VelociraptorEntity::new, EntityClassification.MONSTER)
+            .size(0.85F, 1.35F).build(new ResourceLocation(MODID, "velociraptor").toString()));
 
     public DinoHorror() {
         ENTITIES.register(FMLJavaModLoadingContext.get().getModEventBus());
@@ -36,7 +36,7 @@ public class DinoHorror {
     private void setup(FMLCommonSetupEvent event) { }
 
     private void attributes(EntityAttributeCreationEvent event) {
-        event.put(VELOCIRAPTOR.get(), VelociraptorEntity.createAttributes().build());
+        event.put(VELOCIRAPTOR.get(), VelociraptorEntity.createAttributes().create());
     }
 
     @Mod.EventBusSubscriber(modid = MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
@@ -44,7 +44,7 @@ public class DinoHorror {
         @SubscribeEvent
         public static void registerItems(RegistryEvent.Register<Item> event) {
             event.getRegistry().register(new SpawnEggItem(VELOCIRAPTOR, 0x536047, 0xB8A77A,
-                new Item.Properties().tab(ItemGroup.TAB_MISC)).setRegistryName(MODID, "velociraptor_spawn_egg"));
+                new Item.Properties().group(ItemGroup.MISC)).setRegistryName(MODID, "velociraptor_spawn_egg"));
         }
     }
 }
