@@ -2,8 +2,8 @@ package com.dinohorror.client.model;
 
 import com.dinohorror.entity.VelociraptorEntity;
 import net.minecraft.client.renderer.entity.model.EntityModel;
-import net.minecraft.client.renderer.IVertexBuilder;
-import net.minecraft.client.renderer.matrix.MatrixStack;
+import com.mojang.blaze3d.vertex.IVertexBuilder;
+import com.mojang.blaze3d.matrix.MatrixStack;
 import net.minecraft.client.renderer.model.ModelRenderer;
 import net.minecraft.util.math.MathHelper;
 
