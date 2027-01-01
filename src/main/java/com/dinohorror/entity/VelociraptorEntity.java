@@ -29,11 +29,4 @@ public class VelociraptorEntity extends Monster {
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, PlayerEntity.class, true));
     }
-
-    @Override
-    protected net.minecraft.util.SoundEvent getAmbientSound() { return net.minecraft.util.SoundEvents.HOSTILE; }
-    @Override
-    protected net.minecraft.util.SoundEvent getHurtSound(net.minecraft.util.DamageSource source) { return net.minecraft.util.SoundEvents.GENERIC_HURT; }
-    @Override
-    protected net.minecraft.util.SoundEvent getDeathSound() { return net.minecraft.util.SoundEvents.GENERIC_DEATH; }
 }
