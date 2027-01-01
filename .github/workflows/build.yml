@@ -27,6 +27,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: '6.8.3'
+      - name: Verify procedural raptor animation source
+        run: grep -q 'tailWeight' src/main/java/com/dinohorror/client/model/VelociraptorModel.java
       - name: Build mod
         run: gradle build --no-daemon
       - uses: actions/upload-artifact@v4
